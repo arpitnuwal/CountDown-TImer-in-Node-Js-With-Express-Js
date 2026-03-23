@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modern Countdown Timer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            width: 320px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #timer {
+            font-size: 50px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>⏳ Countdown Timer</h2>
+
+    <input type="number" id="seconds" placeholder="Enter seconds" />
+
+    <br>
+
+    <button onclick="startTimer()">Start</button>
+
+    <div id="timer">0</div>
+</div>
+
+<script>
+    let interval;
+
+    function startTimer() {
+        let time = document.getElementById("seconds").value;
+
+        if (time === "" || time <= 0) {
+            alert("Enter valid seconds");
+            return;
+        }
+
+        clearInterval(interval);
+
+        let remaining = parseInt(time);
+
+        document.getElementById("timer").innerText = remaining;
+
+        interval = setInterval(() => {
+            remaining--;
+
+            document.getElementById("timer").innerText = remaining;
+
+            if (remaining <= 5) {
+                document.getElementById("timer").style.color = "red";
+            }
+
+            if (remaining <= 0) {
+                clearInterval(interval);
+                document.getElementById("timer").innerText = "⏰ Time's Up!";
+            }
+
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
